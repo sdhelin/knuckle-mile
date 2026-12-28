@@ -1,5 +1,5 @@
 // Keeps the whole game on the device so it opens without internet. A new version is fetched in the background and used from the next launch.
-const VERSION = 'b49bbb4fdf', CACHE = 'knuckle-mile-' + VERSION, FILES = ['manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const VERSION = 'c88ecef0b8', CACHE = 'knuckle-mile-' + VERSION, FILES = ['manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 // While the site is being updated it can briefly serve the previous page. Only accept the page that belongs to this version; otherwise fail, and the browser tries again next time.
 async function install() {
   const r = await fetch('./?v=' + VERSION, { cache: 'reload' }); if (!r.ok || !(await r.clone().text()).includes('content="' + VERSION + '"')) throw new Error('This version is not online yet');
